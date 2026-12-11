@@ -53,38 +53,64 @@ export default function Home() {
   }
 
   if (view === "landing") return (
-    <main className="min-h-screen overflow-hidden bg-[#f7f6f1] text-[#22231f]">
-      <header className="portfolio-shell relative z-20 flex h-[86px] items-center justify-between border-b border-[#e8e6df]">
-        <button onClick={() => setView("landing")} className="font-display text-[22px] font-bold tracking-[-.07em] text-[#22231f]">northstar<span className="text-[#5d7698]">.</span></button>
-        <nav className="hide-mobile flex items-center gap-10">
-          <a className="portfolio-nav" href="#how-it-works">How it works</a>
-          <a className="portfolio-nav" href="#platform">Platform</a>
-          <a className="portfolio-nav" href="#principles">Our approach</a>
+    <main className="min-h-screen overflow-hidden bg-white">
+      <header className="shell flex h-[76px] items-center justify-between border-b border-[#f0eff5]">
+        <button onClick={() => setView("landing")} className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6958e8] text-white"><Compass size={19}/></span>
+          <span className="font-display text-[19px] font-extrabold tracking-[-.06em]">northstar<span className="text-[#6958e8]">.</span></span>
+        </button>
+        <nav className="hide-mobile flex items-center gap-9">
+          <a className="nav-link" href="#how-it-works">How it works</a>
+          <a className="nav-link" href="#platform">Platform</a>
+          <a className="nav-link" href="#principles">Our approach</a>
         </nav>
         <div className="flex items-center gap-3">
-          <button className="hide-mobile portfolio-nav" onClick={() => setView("dashboard")}>Log in</button>
-          <button className="portfolio-outline" onClick={() => setView("dashboard")}>Let's explore <ArrowUpRight size={14}/></button>
+          <button className="hide-mobile nav-link" onClick={() => setView("dashboard")}>Log in</button>
+          <button className="btn-primary flex items-center gap-2" onClick={() => setView("dashboard")}>Get early access <ArrowRight size={14}/></button>
         </div>
       </header>
 
-      <section className="portfolio-hero relative">
-        <div className="portfolio-shell relative grid min-h-[690px] grid-cols-[1.12fr_.88fr] items-center gap-8 py-16">
-          <div className="relative z-10 max-w-[690px]">
-            <div className="mb-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.18em] text-[#5d7698]"><span className="h-px w-8 bg-[#b5a47f]"/> A clearer way to find what's next</div>
-            <h1 className="portfolio-title">Discover opportunities<br/>at the intersection of<br/><em>talent, technology<br/> & timing.</em></h1>
-            <p className="mt-7 max-w-[590px] text-[16px] leading-[2] text-[#777971]">Go beyond job listings. Understand where companies are growing, where your experience matters, and how to build meaningful connections before the opportunity becomes obvious.</p>
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <button className="portfolio-dark-button" onClick={() => setView("dashboard")}>Explore the platform <ArrowUpRight size={15}/></button>
-              <a href="#how-it-works" className="portfolio-text-link">How it works</a>
+      <section className="hero-grid relative">
+        <div className="shell relative grid min-h-[650px] grid-cols-2 items-center gap-12 py-20">
+          <div className="relative z-10 max-w-[570px]">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#e8e4ff] bg-white px-3 py-2 text-[11px] font-bold text-[#6756d9] shadow-sm"><Sparkles size={13}/> A more intelligent way to move forward</div>
+            <h1 className="hero-title font-display text-[62px] font-extrabold leading-[1.08] tracking-[-.065em] text-[#171725]">Your next move<br/>is <span className="text-[#6958e8]">out there.</span><br/>Let's find it.</h1>
+            <p className="mt-7 max-w-[470px] text-[16px] leading-7 text-[#737584]">Go beyond job boards. Discover companies on the rise, understand where your skills matter, and build the relationships that move your career forward.</p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <button className="btn-primary flex items-center gap-2 px-5 py-3.5" onClick={() => setView("dashboard")}>Explore the platform <ArrowRight size={15}/></button>
+              <a href="#how-it-works" className="btn-secondary px-5 py-3.5">See how it works</a>
+            </div>
+            <div className="mt-10 flex items-center gap-5 text-[11px] font-semibold text-[#858694]">
+              <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-[#6958e8]"/> Your data stays yours</span>
+              <span className="h-1 w-1 rounded-full bg-[#c8c6d1]"/>
+              <span>Built for thoughtful career moves</span>
             </div>
           </div>
-          <div className="orb-stage relative flex h-[510px] items-center justify-center">
-            <div className="orb-halo"/>
-            <div className="orb-core"><div className="orb-shade"/></div>
-            <div className="orbital orbital-one"/>
-            <div className="orbital orbital-two"/>
-            <div className="orbital orbital-three"/>
-            <div className="orb-note"><strong>Curiosity, with intention.</strong><span>Talent · Signals · Opportunity</span></div>
+          <div className="relative hidden h-[470px] items-center justify-center md:flex">
+            <div className="absolute right-0 top-4 h-[400px] w-[400px] rounded-full bg-[#f0edff] blur-[2px]"/>
+            <div className="glass-card relative z-10 w-[440px] rounded-2xl p-5">
+              <div className="flex items-center justify-between border-b border-[#efedf5] pb-4">
+                <div><div className="text-[11px] font-bold text-[#8c8b99]">YOUR OPPORTUNITY RADAR</div><div className="mt-1 font-display text-[17px] font-bold tracking-tight">Signals worth your attention</div></div>
+                <span className="rounded-lg bg-[#f1efff] p-2 text-[#6958e8]"><WandSparkles size={17}/></span>
+              </div>
+              <div className="mt-4 flex items-center justify-between rounded-xl bg-[#f8f7fc] p-3">
+                <div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#242337] text-sm font-bold text-white">P</span><div><div className="text-[13px] font-bold">Perplexity</div><div className="text-[10px] text-[#8b8b98]">AI · San Francisco</div></div></div>
+                <span className="pill bg-[#e9f8f0] text-[#24875a]">96% fit</span>
+              </div>
+              <div className="mt-3 rounded-xl border border-[#efedf5] p-3.5">
+                <div className="flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-wider text-[#9695a2]">Why this matters</span><TrendingUp size={15} className="text-[#6958e8]"/></div>
+                <p className="mt-2 text-[12px] leading-5 text-[#626474]">Your data engineering experience could help their product team improve answer quality and product analytics.</p>
+                <div className="mt-3 flex flex-wrap gap-1.5"><span className="tag">AI product</span><span className="tag">Data platforms</span><span className="tag">Growth signal</span></div>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="rounded-xl bg-[#f8f7fc] p-3"><div className="text-[10px] text-[#92919f]">New signals</div><div className="mt-1 font-display text-2xl font-extrabold">+18</div><div className="text-[10px] text-[#7f8090]">this week</div></div>
+                <div className="rounded-xl bg-[#f8f7fc] p-3"><div className="text-[10px] text-[#92919f]">Potential matches</div><div className="mt-1 font-display text-2xl font-extrabold">42</div><div className="text-[10px] text-[#7f8090]">across 12 industries</div></div>
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-[10px] text-[#92919f]"><span className="h-1.5 w-1.5 rounded-full bg-[#36b77a]"/> Intelligence preview · Illustrative data</div>
+            </div>
+            <div className="absolute -bottom-1 -left-2 z-20 rounded-xl border border-[#eeeaf9] bg-white p-3.5 shadow-xl">
+              <div className="flex items-center gap-2"><span className="rounded-lg bg-[#e9f8f0] p-2 text-[#26915f]"><Users size={15}/></span><div><div className="text-[11px] font-bold">People to know</div><div className="text-[10px] text-[#92919f]">Find your path in</div></div></div>
+            </div>
           </div>
         </div>
       </section>
